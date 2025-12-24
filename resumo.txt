@@ -1,0 +1,60 @@
+venv:
+python3 -m venv venv
+source venv/bin/activate
+deactivate
+pip freeze > requeriments.txt8u
+
+=======================================================================================================
+
+uvicorn main:app --reload  -> cria server unicorn e executa main.py com a variavel app
+
+endipoits: /ordens
+
+Get -> leitura/pegar
+Post -> enviar/criar
+Put/Patch -> edição
+Delete -> deletar
+
+uvicorn main:app --reload --port 8001
+
+ORM -> classes traduzidas para banco de dados
+SQLAlchemy seque esses passos
+1. Cria a conexão com o banco de dados 
+2. Define a base para os modelos ORM
+3. Criar as classes/tabelas do banco
+4. Executa a criação dos metadados do banco
+
+alembic -> migrate, alteração no banco de forma segura
+alembic init alembic 
+alembic revision --autogenerate -m "menssage"
+alembic upgrade head
+
+Criação de usuário:
+1. Rota pode sessão -> pegar_session() inicia
+2. yield session -> entrega sessão para rota usar
+3. Rota executa (query, insert, etc)
+4. Rota termina -> volta para pegar_session()
+5. finally: - fecha sessão (100% garantido)
+
+detenv (.env) - guarda segredos fora do códigos
+Para criptografar senhas usar o CryptContext -> bcrypt, hash()
+Padronizar respostas -> HTTPException
+Schemas -> Válida dados de entrada/saída
+1. Cliente envia dados -> Schemas Valida
+2. Busca no db -> se existir, HTTPException
+3. CryptContext hash da senha 
+4. Salva no db -> retorna sucesso
+5. Segredos protegidos no .env
+
+Relationship: liga tabelas no banco e permite querys relacionadas
+JWT: Token seguro
+
+Fluxo de autenticação: email/senha -> verifica -> returna usuário ou False
+OAuth2: Padrão para autorização 
+JWT:
+- Toekn auto-contido 
+- Assinado com SECRET_LEY + ALGOTITHM (HS256)
+- Access Token -> curta duração 
+- Refresh Token -> longa duração
+
+OAuth2PasswordBearer -> define fluxo de Token, proteção de rotas 

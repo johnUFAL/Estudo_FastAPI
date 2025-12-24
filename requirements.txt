@@ -1,0 +1,15 @@
+# requisitos do projeto
+fastapi
+uvicorn[standard]
+sqlalchemy
+sqlalchemy-utils
+python-dotenv
+passlib[bcrypt]
+python-jose[cryptography]
+alembic
+python-multipart
+bcrypt
+
+# dependecias uteis para testes 
+pytest
+httpx
